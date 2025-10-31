@@ -15,22 +15,17 @@ export default function WorkExperience() {
             <div>
               <h1 className="experience-heading">Experiences</h1>
               <div className="experience-cards-div">
-                {workExperiences.experience.map((card, i) => {
-                  return (
-                    <ExperienceCard
-                      key={i}
-                      isDark={isDark}
-                      cardInfo={{
-                        company: card.company,
-                        desc: card.desc,
-                        date: card.date,
-                        companylogo: card.companylogo,
-                        role: card.role,
-                        descBullets: card.descBullets
-                      }}
-                    />
-                  );
-                })}
+                <ExperienceCard
+                  isDark={isDark}
+                  experiences={workExperiences.experience.map(card => ({
+                    company: card.company,
+                    desc: card.desc,
+                    date: card.date,
+                    companylogo: card.companylogo,
+                    role: card.role,
+                    descBullets: card.descBullets
+                  }))}
+                />
               </div>
             </div>
           </div>

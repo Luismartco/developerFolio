@@ -1,11 +1,106 @@
 @import "../../_globalColor";
 
+.experience-carousel-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 20px;
+
+  @media (max-width: 768px) {
+    padding: 0 10px;
+    gap: 10px;
+  }
+}
+
+.carousel-button {
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.1);
+  }
+
+  &.dark {
+    background: rgba(45, 45, 45, 0.8);
+    color: white;
+
+    &:hover {
+      background: rgba(45, 45, 45, 0.95);
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @media (max-width: 768px) {
+    width: 30px;
+    height: 30px;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+}
+
+.experience-cards-group {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: center;
+  transition: all 0.3s ease;
+
+  @media (max-width: 768px) {
+    gap: 10px;
+  }
+}
+
 .experience-card {
   position: relative;
   background-color: $lightBackground2;
   box-shadow: $lightBoxShadowDark 0px 10px 30px -15px;
   border-radius: 10px;
   border: 1px solid $lightBorder1;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  transition: all 0.3s ease;
+
+  &.desktop-card {
+    flex: 0 1 calc(33.333% - 20px);
+    max-width: calc(33.333% - 20px);
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  width: 100%;
+  max-width: 500px;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
 }
 
 .experience-card-dark {
@@ -14,6 +109,14 @@
   box-shadow: $lightBoxShadowDark 0px 10px 30px -15px;
   border-radius: 10px;
   border: 1px solid $lightBorder1;
+  width: 100%;
+  max-width: 500px;
+  transition: all 0.3s ease;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+  }
 }
 
 .experience-card:hover {
@@ -35,6 +138,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  position: relative;
 }
 
 .experience-blurred_div {
@@ -75,6 +179,10 @@
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
+
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
 }
 
 .experience-roundedimg {
@@ -99,58 +207,83 @@
   margin: 0px;
   padding-top: 1.5rem;
   line-height: normal;
+
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
 }
-.dark-mode-text {
-  color: $textColorDark !important;
-}
+
 .experience-text-date {
   text-align: center;
   color: $textColor;
   font-size: 20px;
-  margin: 0px;
+  margin: 10px 0 0 0;
   padding-top: 1rem;
-  font-weight: 600;
+  line-height: normal;
 }
 
 .experience-text-desc {
   text-align: center;
+  padding: 0 20px;
+  margin: 20px 0;
+  
+  @media (max-width: 768px) {
+    font-size: 14px;
+    padding: 0 15px;
+    margin: 15px 0;
+  }
+}
+
+.experience-text-details {
+  padding-bottom: 20px;
+
+  ul {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    text-align: center;
+  }
+
+  li {
+    font-size: 16px;
+    margin: 5px 0;
+
+    @media (max-width: 768px) {
+      font-size: 14px;
+    }
+  }
+}
+
+// Animations
+.experience-card, .experience-card-dark {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subTitle {
+  color: $textColor;
+}
+
+.dark-mode-text {
+  color: $textColorDark !important;
 }
 
 .experience-text-details {
   padding: 1.5rem;
   margin-top: 2rem;
-}
 
-/* Media Query */
-
-@media (max-width: 1380px) {
-  .experience-text-role {
-    padding-top: 0.5rem;
-    font-size: 22px;
-  }
-  .experience-text-company {
-    font-size: 22px;
-  }
-  .experience-text-date {
-    font-size: 18px;
-  }
-  .experience-roundedimg {
-    width: 6.5rem;
-    height: 6.5rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .experience-text-role {
-    font-size: 22px;
-  }
-  .experience-text-company {
-    font-size: 22px;
-  }
-  .experience-text-date {
-    font-size: 18px;
-  }
-  .experience-text-desc {
-    font-size: 16px;
+  ul {
+    padding-left: 20px;
+    margin: 0;
   }
 }
